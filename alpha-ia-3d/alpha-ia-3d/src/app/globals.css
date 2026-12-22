@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Inter Tight Variable";
+  --font-sans: "Inter Variable";
+  --font-mono: "JetBrains Mono";
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink text-champagne font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: clip;
+  }
+  ::selection { background: rgba(230, 178, 60, 0.35); color: #fff; }
+  :focus-visible { outline: 2px solid #e6b23c; outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+
+  /* Couleur d'accent, utilisée avec parcimonie */
+  .text-gold { @apply text-gold-400; }
+
+  /* Petit libellé de section : sobre, en casse normale */
+  .eyebrow { @apply inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.01em] text-gold-300; }
+
+  /* Titres : sans-serif massive et serrée */
+  .h-display { @apply font-display font-semibold leading-[1.04] tracking-[-0.032em] text-white; }
+  .lead { @apply text-lg leading-relaxed text-mute sm:text-xl; }
+
+  /* Boutons : hauteur fixe, reflet interne, balayage lumineux au survol */
+  .btn {
+    @apply relative isolate inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6 text-[15px] font-semibold
+           transition-[transform,box-shadow,background-color,border-color,color] duration-300 active:scale-[0.98];
+  }
+  .btn-gold {
+    @apply btn text-[#1a1306];
+    background: linear-gradient(180deg, #ecd08f 0%, #d4a853 55%, #bb8c3c 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.18), 0 0 0 1px rgba(143,106,42,.6), 0 10px 28px -12px rgba(212,168,83,.8);
+  }
+  .btn-gold::after, .btn-white::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+    transform: translateX(-120%); transition: transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .btn-gold:hover::after, .btn-white:hover::after { transform: translateX(120%); }
+  .btn-gold:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.18), 0 0 0 1px rgba(143,106,42,.7), 0 14px 36px -12px rgba(212,168,83,.95); transform: translateY(-1px); }
+  .btn-white { @apply btn bg-white text-black; box-shadow: inset 0 -1px 0 rgba(0,0,0,.12), 0 8px 24px -14px rgba(255,255,255,.5); }
+  .btn-white:hover { transform: translateY(-1px); }
+  .btn-line {
+    @apply btn border border-white/15 text-white backdrop-blur;
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .btn-line:hover { @apply border-gold-300/50 text-gold-100; background: linear-gradient(180deg, rgba(212,168,83,.12), rgba(212,168,83,.03)); }
+  .btn-sm { @apply h-10 px-4 text-sm; }
+
+  /* Pastille d'icône dorée (fonctionnalités, étapes, points clés) */
+  .icon-tile {
+    @apply relative grid h-11 w-11 shrink-0 place-items-center rounded-xl text-gold-200;
+    background: linear-gradient(180deg, rgba(212,168,83,.18), rgba(212,168,83,.04));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(212,168,83,.28);
+  }
+  .icon-tile-muted { @apply text-white/55; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.08); }
+
+  /* Cartes plates */
+  .card { @apply relative overflow-hidden rounded-2xl border border-white/[0.08] transition-colors duration-200; background: linear-gradient(180deg, #121214 0%, #0b0b0c 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .card-lift:hover { @apply border-white/20 bg-ink-700; }
+
+  .hairline { @apply h-px bg-white/[0.08]; }
+
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .badge-ok { @apply badge bg-emerald-500/15 text-emerald-300; }
+  .badge-dev { @apply badge bg-white/10 text-white/70; }
+
+  .prose-legal h2 { @apply mt-10 font-display text-2xl font-bold tracking-tight text-white; }
+  .prose-legal p, .prose-legal li { @apply mt-3 leading-relaxed text-mute; }
+  .prose-legal ul { @apply ml-5 list-disc; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Si le JavaScript n'a pas pu démarrer : on affiche tout le contenu sans animation. */
+.no-anim [style*="opacity"] { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* Bandeau défilant */
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Flèche des boutons qui glisse au survol */
+.btn .arrow { transition: transform 0.3s cubic-bezier(.16,1,.3,1); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Cartes : liseré lumineux qui suit la souris */
+.card-spot { position: relative; }
+.card-spot::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(230,178,60,.55), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
+}
+.card-spot:hover::after { opacity: 1; }
+
+/* Chiffres alignés */
+.tabular { font-variant-numeric: tabular-nums; }
+/* Halo de section */
+.section-glow { position: relative; }
+.section-glow::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 50% at 80% 30%, rgba(212,168,83,.06), transparent 70%); }
+
+/* Barre en verre liquide (reflets internes + flou saturé) */
+.glass-liquid {
+  background:
+    linear-gradient(120deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.04) 40%, rgba(255,255,255,.015) 60%, rgba(255,255,255,.08) 100%),
+    rgba(14,13,12,.5);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    inset 1px 0 0 rgba(255,255,255,.1),
+    inset -1px 0 0 rgba(255,255,255,.1),
+    0 18px 40px -14px rgba(0,0,0,.6);
+}
+
+/* Point lumineux qui descend le long du schéma de données */
+.pipe-dot { animation: pipe 1.6s cubic-bezier(.45,0,.55,1) infinite; top: -12px; }
+@keyframes pipe { to { top: 100%; } }
